@@ -136,15 +136,15 @@ a {
 }
 
 .topbar {
-  position: sticky;
-  top: 18px;
+  position: relative;
+  top: auto;
   z-index: 10;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 24px;
   width: min(900px, calc(100% - 40px));
-  margin: 0 auto 0;
+  margin: 18px auto 0;
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 999px;
   background: rgba(246, 251, 255, 0.78);
@@ -2417,15 +2417,15 @@ textarea::placeholder {
 }
 
 .auth-topbar {
-  position: sticky;
-  top: 18px;
+  position: relative;
+  top: auto;
   z-index: 5;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 24px;
   width: min(900px, calc(100% - 40px));
-  margin: 0 auto;
+  margin: 18px auto 0;
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 999px;
   background: rgba(246, 251, 255, 0.78);
@@ -4022,10 +4022,11 @@ textarea::placeholder {
 
   .topbar {
     position: relative;
-    top: 14px;
+    top: auto;
     grid-template-columns: 1fr auto;
     gap: 12px;
     width: min(100% - 28px, 1120px);
+    margin-top: 14px;
     border-radius: 999px;
     padding: 12px 14px 12px 16px;
     background: rgba(238, 248, 255, 0.68);
@@ -4125,8 +4126,9 @@ textarea::placeholder {
 
   .auth-topbar {
     position: relative;
-    top: 14px;
+    top: auto;
     gap: 12px;
+    margin-top: 14px;
     padding: 12px 14px 12px 16px;
   }
 
