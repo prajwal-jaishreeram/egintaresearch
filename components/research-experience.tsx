@@ -32,6 +32,7 @@ type FollowUp = {
 };
 
 type AuthMode = "login" | "signup";
+type WorkspaceView = "research" | "settings";
 
 type PendingResearch = {
   message: string;
@@ -236,28 +237,41 @@ export function ResearchExperience() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authMode, setAuthMode] = useState<AuthMode | null>(null);
   const [pendingResearch, setPendingResearch] = useState<PendingResearch | null>(null);
+  const [workspaceView, setWorkspaceView] = useState<WorkspaceView>("research");
 
   useEffect(() => {
     const authenticated = window.localStorage.getItem("eginta-authenticated") === "true";
     setIsAuthenticated(authenticated);
     setSidebarCollapsed(window.matchMedia("(max-width: 720px)").matches);
 
-    if (!authenticated && pathname?.startsWith("/chat")) {
+    if (!authenticated && (pathname?.startsWith("/chat") || pathname === "/settings")) {
       setAuthMode("login");
     }
   }, [pathname]);
 
   const activeThread = threads.find((thread) => thread.id === activeId) ?? null;
   const isChatRoute = pathname === "/chat" || pathname?.startsWith("/chat/");
+  const isSettingsRoute = pathname === "/settings";
   const routeChatId = getChatRouteId(pathname);
 
   useEffect(() => {
-    if (!isAuthenticated || !isChatRoute) return;
+    if (!isAuthenticated) return;
+
+    if (isSettingsRoute) {
+      setWorkspaceOpen(true);
+      setWorkspaceView("settings");
+      setAuthMode(null);
+      setActiveId(null);
+      return;
+    }
+
+    if (!isChatRoute) return;
 
     setWorkspaceOpen(true);
+    setWorkspaceView("research");
     setAuthMode(null);
     setActiveId(routeChatId);
-  }, [isAuthenticated, isChatRoute, routeChatId]);
+  }, [isAuthenticated, isChatRoute, isSettingsRoute, routeChatId]);
 
   const filteredThreads = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -272,6 +286,7 @@ export function ResearchExperience() {
     setThreads((current) => [nextThread, ...current]);
     setActiveId(nextThread.id);
     setWorkspaceOpen(true);
+    setWorkspaceView("research");
     router.push(`/chat/${encodeURIComponent(nextThread.id)}`);
   };
 
@@ -299,12 +314,14 @@ export function ResearchExperience() {
     const targetId = routeChatId ?? threads[0]?.id ?? null;
     setActiveId(targetId);
     setWorkspaceOpen(true);
+    setWorkspaceView("research");
     router.push(targetId ? `/chat/${encodeURIComponent(targetId)}` : "/chat");
   };
 
   const openWorkspace = () => {
     if (isAuthenticated) {
       setWorkspaceOpen(true);
+      setWorkspaceView("research");
       const targetId = activeId ?? threads[0]?.id ?? null;
       setActiveId(targetId);
       router.push(targetId ? `/chat/${encodeURIComponent(targetId)}` : "/chat");
@@ -312,6 +329,32 @@ export function ResearchExperience() {
     }
 
     setAuthMode("login");
+  };
+
+  const openHome = () => {
+    setWorkspaceOpen(false);
+    setWorkspaceView("research");
+    setActiveId(null);
+    setAuthMode(null);
+    setPendingResearch(null);
+    router.push("/");
+  };
+
+  const logout = () => {
+    window.localStorage.removeItem("eginta-authenticated");
+    setIsAuthenticated(false);
+    setWorkspaceOpen(false);
+    setWorkspaceView("research");
+    setActiveId(null);
+    setAuthMode(null);
+    setPendingResearch(null);
+    router.push("/");
+  };
+
+  const clearResearchHistory = () => {
+    setThreads([]);
+    setActiveId(null);
+    setWorkspaceView("settings");
   };
 
   const updateThread = (thread: Thread) => {
@@ -356,17 +399,28 @@ export function ResearchExperience() {
     );
   };
 
-  if (isAuthenticated && (workspaceOpen || activeThread)) {
+  if (isAuthenticated && (workspaceOpen || activeThread || isSettingsRoute)) {
     return (
       <ResearchWorkspace
         activeThread={activeThread}
         threads={filteredThreads}
         allThreads={threads}
+        view={workspaceView}
         search={search}
         sidebarCollapsed={sidebarCollapsed}
         onSearchChange={setSearch}
         onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
+        onHome={openHome}
+        onOpenSettings={() => {
+          setWorkspaceView("settings");
+          setWorkspaceOpen(true);
+          router.push("/settings");
+          if (window.matchMedia("(max-width: 720px)").matches) {
+            setSidebarCollapsed(true);
+          }
+        }}
         onNewChat={() => {
+          setWorkspaceView("research");
           setActiveId(null);
           setWorkspaceOpen(true);
           router.push("/chat");
@@ -375,6 +429,7 @@ export function ResearchExperience() {
           }
         }}
         onSelectThread={(id) => {
+          setWorkspaceView("research");
           setActiveId(id);
           router.push(`/chat/${encodeURIComponent(id)}`);
           if (window.matchMedia("(max-width: 720px)").matches) {
@@ -384,6 +439,8 @@ export function ResearchExperience() {
         onUpdateThread={updateThread}
         onPatchThread={patchThread}
         onDeleteThread={deleteThread}
+        onClearHistory={clearResearchHistory}
+        onLogout={logout}
         onSendFollowUp={appendFollowUp}
       />
     );
@@ -395,11 +452,7 @@ export function ResearchExperience() {
         mode={authMode}
         pendingResearch={pendingResearch}
         onModeChange={setAuthMode}
-        onBack={() => {
-          setAuthMode(null);
-          setPendingResearch(null);
-          router.push("/");
-        }}
+        onBack={openHome}
         onComplete={completeAuth}
       />
     );
@@ -434,7 +487,7 @@ function LandingExperience({
   return (
     <main className="site-shell">
       <header className="topbar">
-        <a className="brand" href="#" aria-label="Eginta home">
+        <a className="brand" href="/" aria-label="Eginta home">
           <LogoMark />
           <span className="brand-wordmark">Eginta</span>
         </a>
@@ -867,7 +920,7 @@ function LandingExperience({
 
       <footer className="landing-footer">
         <div>
-          <a className="brand" href="#" aria-label="Eginta home">
+          <a className="brand" href="/" aria-label="Eginta home">
             <LogoMark />
             <span className="brand-wordmark">Eginta</span>
           </a>
@@ -994,18 +1047,124 @@ function AuthExperience({
         </form>
       </section>
 
-      <footer className="auth-footer">
-        <span>Eginta</span>
-        <nav aria-label="Footer navigation">
-          <button type="button" onClick={onBack}>
-            Product
-          </button>
-          <button type="button">Privacy</button>
-          <button type="button">Terms</button>
-          <button type="button">Contact</button>
-        </nav>
-      </footer>
     </main>
+  );
+}
+
+function WorkspaceSettings({
+  allThreads,
+  onClearHistory,
+  onLogout
+}: {
+  allThreads: Thread[];
+  onClearHistory: () => void;
+  onLogout: () => void;
+}) {
+  return (
+    <div className="workspace-settings" aria-label="Workspace settings">
+      <section className="settings-hero">
+        <span>Settings</span>
+        <h2>Manage your Eginta workspace.</h2>
+        <p>Control account access, research defaults, saved history, and workspace preferences.</p>
+      </section>
+
+      <div className="settings-grid">
+        <article className="settings-card account-card">
+          <div className="settings-card-head">
+            <div>
+              <span>Account</span>
+              <h3>Prajwal Shinde</h3>
+            </div>
+            <strong>PS</strong>
+          </div>
+          <dl className="settings-list">
+            <div>
+              <dt>Email</dt>
+              <dd>prajwal@company.com</dd>
+            </div>
+            <div>
+              <dt>Plan</dt>
+              <dd>Starter workspace</dd>
+            </div>
+            <div>
+              <dt>Saved chats</dt>
+              <dd>{allThreads.length}</dd>
+            </div>
+          </dl>
+          <button className="settings-danger-action" type="button" onClick={onLogout}>
+            Logout
+          </button>
+        </article>
+
+        <article className="settings-card">
+          <div className="settings-card-head">
+            <div>
+              <span>Appearance</span>
+              <h3>Theme</h3>
+            </div>
+          </div>
+          <p>Use the same light and dark mode controls across landing, auth, and workspace pages.</p>
+          <ThemeController />
+        </article>
+
+        <article className="settings-card">
+          <div className="settings-card-head">
+            <div>
+              <span>Research defaults</span>
+              <h3>Sources</h3>
+            </div>
+          </div>
+          <div className="settings-toggle-list">
+            {["X conversations", "Reddit threads", "Forum discussions", "Product reviews"].map((item) => (
+              <label key={item}>
+                <input type="checkbox" defaultChecked />
+                <span>{item}</span>
+              </label>
+            ))}
+          </div>
+        </article>
+
+        <article className="settings-card">
+          <div className="settings-card-head">
+            <div>
+              <span>Evidence</span>
+              <h3>Answer style</h3>
+            </div>
+          </div>
+          <div className="settings-option-list">
+            <label>
+              <input type="radio" name="answer-style" defaultChecked />
+              <span>Balanced brief with visible citations</span>
+            </label>
+            <label>
+              <input type="radio" name="answer-style" />
+              <span>Quote-heavy evidence review</span>
+            </label>
+          </div>
+        </article>
+
+        <article className="settings-card settings-wide-card">
+          <div className="settings-card-head">
+            <div>
+              <span>Data</span>
+              <h3>Research history</h3>
+            </div>
+          </div>
+          <p>
+            Clear saved in-browser research history when you want a fresh workspace. This does not
+            affect future account sync once a backend is connected.
+          </p>
+          <div className="settings-actions-row">
+            <button type="button" onClick={onClearHistory} disabled={allThreads.length === 0}>
+              Clear saved chats
+            </button>
+            <button type="button" onClick={onLogout}>
+              Logout
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
   );
 }
 
@@ -1013,29 +1172,39 @@ function ResearchWorkspace({
   activeThread,
   threads,
   allThreads,
+  view,
   search,
   sidebarCollapsed,
   onSearchChange,
   onToggleSidebar,
+  onHome,
+  onOpenSettings,
   onNewChat,
   onSelectThread,
   onUpdateThread,
   onPatchThread,
   onDeleteThread,
+  onClearHistory,
+  onLogout,
   onSendFollowUp
 }: {
   activeThread: Thread | null;
   threads: Thread[];
   allThreads: Thread[];
+  view: WorkspaceView;
   search: string;
   sidebarCollapsed: boolean;
   onSearchChange: (value: string) => void;
   onToggleSidebar: () => void;
+  onHome: () => void;
+  onOpenSettings: () => void;
   onNewChat: () => void;
   onSelectThread: (id: string) => void;
   onUpdateThread: (thread: Thread) => void;
   onPatchThread: (id: string, patch: Partial<Thread>) => void;
   onDeleteThread: (id: string) => void;
+  onClearHistory: () => void;
+  onLogout: () => void;
   onSendFollowUp: (message: string, files?: File[]) => void;
 }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -1045,6 +1214,7 @@ function ResearchWorkspace({
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameSurface, setRenameSurface] = useState<"sidebar" | "topbar" | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
+  const isSettingsView = view === "settings";
 
   useEffect(() => {
     setDraft(activeThread?.query ?? "");
@@ -1221,7 +1391,7 @@ function ResearchWorkspace({
       )}
       <aside className={`workspace-sidebar ${sidebarCollapsed ? "is-collapsed" : ""}`}>
         <div className="workspace-brand-row">
-          <button className="workspace-brand" type="button" onClick={onNewChat}>
+          <button className="workspace-brand" type="button" onClick={onHome} aria-label="Go to Eginta homepage">
             <LogoMark className="workspace-brand-mark" />
             {!sidebarCollapsed && <strong>Eginta</strong>}
           </button>
@@ -1305,7 +1475,12 @@ function ResearchWorkspace({
           </>
         )}
 
-        <div className="workspace-user">
+        <button
+          className={`workspace-user ${isSettingsView ? "active" : ""}`}
+          type="button"
+          onClick={onOpenSettings}
+          aria-label="Open settings"
+        >
           <span>PS</span>
           {!sidebarCollapsed && (
             <div>
@@ -1314,7 +1489,7 @@ function ResearchWorkspace({
             </div>
           )}
           <Icon name="settings" />
-        </div>
+        </button>
       </aside>
 
       <section className="workspace-main">
@@ -1329,8 +1504,12 @@ function ResearchWorkspace({
             <span />
           </button>
           <div className="workspace-title-block">
-            <span>Research workspace</span>
-            {activeThread && renamingId === activeThread.id && renameSurface === "topbar" ? (
+            <span>{isSettingsView ? "Account settings" : "Research workspace"}</span>
+            {isSettingsView ? (
+              <div className="workspace-title-row">
+                <strong>Settings</strong>
+              </div>
+            ) : activeThread && renamingId === activeThread.id && renameSurface === "topbar" ? (
               <div className="title-rename">
                 <input
                   value={renameDraft}
@@ -1367,8 +1546,17 @@ function ResearchWorkspace({
           </div>
         </header>
 
-        <div className="workspace-chat">
-          {!activeThread ? (
+        {isSettingsView ? (
+          <div className="workspace-chat workspace-settings-scroll">
+            <WorkspaceSettings
+              allThreads={allThreads}
+              onClearHistory={onClearHistory}
+              onLogout={onLogout}
+            />
+          </div>
+        ) : (
+          <div className="workspace-chat">
+            {!activeThread ? (
             <div className="empty-workspace">
               <span>New research</span>
               <h2>What should we research?</h2>
@@ -1476,9 +1664,10 @@ function ResearchWorkspace({
           ))}
             </>
           )}
-        </div>
+          </div>
+        )}
 
-        {activeThread && (
+        {activeThread && !isSettingsView && (
           <div className="workspace-composer">
           <PromptInputBox
             placeholder="Ask a follow-up about this research..."
