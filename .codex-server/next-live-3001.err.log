@@ -1,0 +1,107 @@
+ ⨯ Error: Cannot find module './948.js'
+Require stack:
+- C:\Users\prajw\OneDrive\Documents\aaa\eginta research\.next\server\webpack-runtime.js
+- C:\Users\prajw\OneDrive\Documents\aaa\eginta research\.next\server\app\icon.png\route.js
+- C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\require.js
+- C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\load-components.js
+- C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\build\utils.js
+- C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\dev\hot-middleware.js
+- C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\lib\router-server.js
+- C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1421:15)
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\require-hook.js:55:36
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+    at Module._load (node:internal/modules/cjs/loader:1227:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1504:12)
+    at mod.require (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:152:16)
+    at __webpack_require__.f.require (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\.next\server\webpack-runtime.js:203:28)
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\.next\server\webpack-runtime.js:116:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\.next\server\webpack-runtime.js:115:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\.next\server\webpack-runtime.js:167:22)
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\.next\server\app\icon.png\route.js:12:15851
+    at Object.<anonymous> (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\.next\server\app\icon.png\route.js:12:15892)
+    at Module._compile (node:internal/modules/cjs/loader:1761:14)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1504:12)
+    at mod.require (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:152:16)
+    at requirePage (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\require.js:109:84)
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\load-components.js:103:84
+    at async loadComponentsImpl (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\load-components.js:103:26)
+    at async DevServer.findPageComponentsImpl (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\next-server.js:714:36)
+    at async DevServer.findPageComponents (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\dev\next-dev-server.js:577:20)
+    at async DevServer.renderPageComponent (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\base-server.js:1897:24)
+    at async DevServer.renderToResponseImpl (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\base-server.js:1949:32)
+    at async DevServer.pipeImpl (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\base-server.js:921:25)
+    at async NextNodeServer.handleCatchallRenderRequest (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\next-server.js:272:17)
+    at async DevServer.handleRequestImpl (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\base-server.js:817:17)
+    at async C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\dev\next-dev-server.js:339:20
+    at async Span.traceAsyncFn (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\trace\trace.js:154:20)
+    at async DevServer.handleRequest (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\dev\next-dev-server.js:336:24)
+    at async invokeRender (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\lib\router-server.js:173:21)
+    at async handleRequest (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\lib\router-server.js:350:24)
+    at async requestHandlerImpl (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\lib\router-server.js:374:13)
+    at async Server.requestListener (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\server\lib\start-server.js:141:13) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Users\\prajw\\OneDrive\\Documents\\aaa\\eginta research\\.next\\server\\webpack-runtime.js',
+    'C:\\Users\\prajw\\OneDrive\\Documents\\aaa\\eginta research\\.next\\server\\app\\icon.png\\route.js',
+    'C:\\Users\\prajw\\OneDrive\\Documents\\aaa\\eginta research\\node_modules\\next\\dist\\server\\require.js',
+    'C:\\Users\\prajw\\OneDrive\\Documents\\aaa\\eginta research\\node_modules\\next\\dist\\server\\load-components.js',
+    'C:\\Users\\prajw\\OneDrive\\Documents\\aaa\\eginta research\\node_modules\\next\\dist\\build\\utils.js',
+    'C:\\Users\\prajw\\OneDrive\\Documents\\aaa\\eginta research\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'C:\\Users\\prajw\\OneDrive\\Documents\\aaa\\eginta research\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'C:\\Users\\prajw\\OneDrive\\Documents\\aaa\\eginta research\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'C:\\Users\\prajw\\OneDrive\\Documents\\aaa\\eginta research\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'C:\\Users\\prajw\\OneDrive\\Documents\\aaa\\eginta research\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ],
+  page: '/icon.png'
+}
+ ⨯ TypeError: __webpack_modules__[moduleId] is not a function
+    at Object.__webpack_require__ [as require] (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\.next\server\webpack-runtime.js:33:42)
+    at JSON.parse (<anonymous>)
+digest: "2967190127"
+TypeError: __webpack_modules__[moduleId] is not a function
+    at Object.__webpack_require__ [as require] (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\.next\server\webpack-runtime.js:33:42)
+    at require (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:39:19927)
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:108280
+    at eo (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:108465)
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:110694
+    at Object._fromJSON (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:111250)
+    at JSON.parse (<anonymous>)
+    at eu (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:108959)
+    at en (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:108027)
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:115169
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:115186
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:115219
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:115236
+    at t (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:115459)
+ ⨯ TypeError: __webpack_modules__[moduleId] is not a function
+    at Object.__webpack_require__ [as require] (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\.next\server\webpack-runtime.js:33:42)
+    at require (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:39:19927)
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:108280
+    at eo (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:108465)
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:110694
+    at Object._fromJSON (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:111250)
+    at JSON.parse (<anonymous>)
+    at eu (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:108959)
+    at en (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:108027)
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:115169
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:115186
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:115219
+    at C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:115236
+    at t (C:\Users\prajw\OneDrive\Documents\aaa\eginta research\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:115459) {
+  page: '/'
+}

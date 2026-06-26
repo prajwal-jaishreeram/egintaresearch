@@ -1,0 +1,22 @@
+  ▲ Next.js 14.2.22
+  - Local:        http://localhost:3001
+
+ ✓ Starting...
+ ✓ Ready in 4.4s
+ ○ Compiling / ...
+ ✓ Compiled / in 4.8s (529 modules)
+ GET /icon.png 200 in 5098ms
+ GET / 200 in 1406ms
+ ✓ Compiled in 659ms (228 modules)
+ ✓ Compiled in 636ms (242 modules)
+ ✓ Compiled in 363ms (242 modules)
+ ✓ Compiled in 381ms (242 modules)
+ ✓ Compiled in 328ms (242 modules)
+ ✓ Compiled in 321ms (242 modules)
+ ✓ Compiled in 246ms (242 modules)
+ ✓ Compiled in 359ms (242 modules)
+ ✓ Compiled /icon.png in 371ms (256 modules)
+ ✓ Compiled (287 modules)
+ ○ Compiling /_error ...
+ GET / 500 in 8000ms
+ GET /icon.png 500 in 8007ms

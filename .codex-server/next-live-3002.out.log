@@ -1,0 +1,12 @@
+  ▲ Next.js 14.2.22
+  - Local:        http://localhost:3002
+
+ ✓ Starting...
+ ✓ Ready in 3.4s
+ ○ Compiling / ...
+ ✓ Compiled / in 2.9s (482 modules)
+ GET / 200 in 3113ms
+ GET / 200 in 60ms
+ ✓ Compiled /icon.svg in 323ms (286 modules)
+ GET /icon.svg 200 in 436ms
+[?25h

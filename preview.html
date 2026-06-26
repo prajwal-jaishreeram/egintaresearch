@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eginta Preview</title>
+    <link rel="stylesheet" href="app/globals.css" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("eginta-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = saved || (prefersDark ? "dark" : "light");
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Eginta home">
+          <span class="brand-mark">E</span>
+          <span>
+            Eginta
+            <small>Research intelligence AI</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#workflow">Workflow</a>
+          <a href="#evidence">Evidence</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button class="theme-button" type="button" aria-label="Use light theme" aria-pressed="true" data-theme-option="light">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="theme-icon">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"></path>
+            </svg>
+          </button>
+          <button class="theme-button" type="button" aria-label="Use dark theme" aria-pressed="false" data-theme-option="dark">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="theme-icon">
+              <path d="M20.35 14.55A8.4 8.4 0 0 1 9.45 3.65 8.4 8.4 0 1 0 20.35 14.55Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero-section">
+        <div class="hero-copy">
+          <span class="eyebrow">Market intelligence across public sources</span>
+          <h1>Research what your market is actually saying.</h1>
+          <p>
+            Eginta turns posts, comments, reviews, threads, and web sources into
+            clear answers for product research, positioning, and demand validation.
+          </p>
+        </div>
+
+        <section class="prompt-zone" aria-label="Start research">
+          <div class="prompt-header">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Start with a research question</span>
+          </div>
+
+          <div class="ai-prompt-box" id="research-form">
+            <textarea id="research-prompt" rows="3" aria-label="Research prompt">What are people saying about AI note-taking tools across X, Reddit, forums, and reviews?</textarea>
+            <div class="ai-prompt-actions">
+              <div class="ai-prompt-tools">
+                <button type="button" class="ai-tool-button icon-only" aria-label="Upload image">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="ai-prompt-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m21.4 11.6-8.7 8.7a6 6 0 0 1-8.5-8.5l9.7-9.7a4 4 0 0 1 5.7 5.7L9.8 17.6a2 2 0 0 1-2.8-2.8l8.7-8.7"></path>
+                  </svg>
+                </button>
+                <button type="button" class="ai-tool-button search" data-mode="search">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="ai-prompt-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M3 12h18"></path>
+                    <path d="M12 3a14 14 0 0 1 0 18"></path>
+                    <path d="M12 3a14 14 0 0 0 0 18"></path>
+                  </svg>
+                  <span>Search</span>
+                </button>
+                <button type="button" class="ai-tool-button think" data-mode="think">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="ai-prompt-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 3a3 3 0 0 0-3 3v1a3 3 0 0 0 0 6v1a3 3 0 0 0 3 3"></path>
+                    <path d="M15 3a3 3 0 0 1 3 3v1a3 3 0 0 1 0 6v1a3 3 0 0 1-3 3"></path>
+                    <path d="M9 12h6"></path>
+                  </svg>
+                  <span>Think</span>
+                </button>
+                <button type="button" class="ai-tool-button sources" data-mode="sources">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="ai-prompt-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5Z"></path>
+                  </svg>
+                  <span>Sources</span>
+                </button>
+              </div>
+              <button class="ai-submit-button has-content" type="button" id="research-submit" aria-label="Send prompt">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="ai-prompt-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5"></path>
+                  <path d="m5 12 7-7 7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="submitted-panel"></div>
+        </section>
+
+        <div class="proof-strip" aria-label="Research output includes">
+          <span>X, Reddit, and web sources</span>
+          <span>Forums and reviews</span>
+          <span>Source-backed AI answers</span>
+        </div>
+      </section>
+
+      <section class="workflow-section" id="workflow">
+        <div>
+          <span class="section-kicker">Research workflow</span>
+          <h2>From prompt to evidence-backed insight.</h2>
+        </div>
+        <div class="workflow-grid">
+          <article><span>01</span><h3>Define the question</h3><p>Ask about a market, product, audience, competitor, or trend.</p></article>
+          <article><span>02</span><h3>Rank the real signals</h3><p>Posts, threads, reviews, quotes, reactions, and sentiment become a usable brief.</p></article>
+          <article><span>03</span><h3>Ask follow-up questions</h3><p>Chat with the dataset and keep every answer tied to visible source evidence.</p></article>
+        </div>
+      </section>
+
+      <section class="evidence-section" id="evidence">
+        <div class="evidence-copy">
+          <span class="section-kicker">Evidence view</span>
+          <h2>Answers stay tied to the sources behind them.</h2>
+          <p>Every insight is designed to carry the source, channel, engagement, and the exact audience language that made the signal worth reading.</p>
+        </div>
+        <div class="answer-panel" aria-label="Example research answer">
+          <div class="answer-toolbar"><span>Eginta brief</span><strong>Market demand analysis</strong></div>
+          <div class="answer-body">
+            <p>The strongest signal is not general curiosity. It is frustration with slow manual research and weak summaries. Teams want fast scanning, but they still need quote-level evidence before trusting the conclusion.</p>
+            <div class="evidence-list">
+              <article><div><span>X discussion</span><strong>Demand signal</strong></div><p>Teams want faster research, but still need visible proof.</p><small>42 replies</small></article>
+              <article><div><span>Forum thread</span><strong>Workflow pain</strong></div><p>Manual source reading is slow, but teams trust raw quotes.</p><small>318 reactions</small></article>
+              <article><div><span>Review cluster</span><strong>Messaging insight</strong></div><p>Positioning needs exact customer language, not generic summaries.</p><small>19 sources</small></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pricing-section" id="pricing">
+        <div>
+          <span class="section-kicker">Pricing preview</span>
+          <h2>Simple research credits now, deeper workspaces later.</h2>
+        </div>
+        <div class="pricing-grid">
+          <article><span>Free</span><strong>$0</strong><p>10 research runs</p></article>
+          <article><span>Pro</span><strong>$29</strong><p>Unlimited projects</p></article>
+          <article><span>Agency</span><strong>$79</strong><p>Team research workspace</p></article>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const themeButtons = document.querySelectorAll("[data-theme-option]");
+      const updateThemeButtons = (theme) => {
+        themeButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.themeOption === theme));
+        });
+      };
+      updateThemeButtons(document.documentElement.dataset.theme || "light");
+      themeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const theme = button.dataset.themeOption;
+          document.documentElement.dataset.theme = theme;
+          localStorage.setItem("eginta-theme", theme);
+          updateThemeButtons(theme);
+        });
+      });
+
+      document.querySelectorAll("[data-mode]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("[data-mode]").forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+        });
+      });
+
+      document.getElementById("research-submit").addEventListener("click", () => {
+        const query = document.getElementById("research-prompt").value;
+        document.getElementById("submitted-panel").innerHTML = `
+          <div class="research-run-panel">
+            <div class="run-panel-header">
+              <div><span>Research workspace</span><strong>${query}</strong></div>
+              <button type="button">New prompt</button>
+            </div>
+            <div class="source-queue">
+              <span>X</span><span>Reddit</span><span>Forums</span><span>Reviews</span><span>Web</span>
+            </div>
+            <div class="run-progress"><span></span><p>Collecting source evidence and preparing the answer workspace.</p></div>
+            <div class="finding-grid">
+              <article><span>Pain points</span><p>Slow manual research, noisy sources, hard-to-trust summaries.</p></article>
+              <article><span>Language</span><p>Users describe the job as finding proof, quotes, and patterns.</p></article>
+              <article><span>Opportunity</span><p>Source-backed answers are positioned as the trust layer.</p></article>
+            </div>
+            <div class="follow-up-row">
+              <button type="button">Compare X vs Reddit</button>
+              <button type="button">Find buying objections</button>
+              <button type="button">Extract exact phrases</button>
+            </div>
+          </div>
+        `;
+      });
+    </script>
+  </body>
+</html>
